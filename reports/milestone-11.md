@@ -3,7 +3,7 @@
 This report covers the work carried out for Milestone M11 of the OCM-STA
 project.
 
-[Milestone M11][milestone-11] is tracked in [cs3org/OCM-STA#52][sta-52],
+[Milestone M11][milestone-11] is tracked in [#52][sta-52],
 [#53][sta-53] and [#54][sta-54]. The [contractual deadline][deadline]
 was 30 November 2026.
 
@@ -79,15 +79,29 @@ and [#3165][circles-3165]. Both closed. Circles merged
 
 ### 4. OpenCloud
 
-Our [Go 1.27.3 build][notes-54] used a local Reva checkout, [signing][oc-4222],
-[notifications][oc-4250], the [Graph fix][oc-4260] and a fix to skip event IDs
-still in history. Both main branches use Go 1.26. [httpsign v0.6.3][httpsign]
-requires Go 1.27 for the nine Reva proposals. OpenCloud maintainers decide
-whether and when to upgrade.
+[OpenCloud #4071][oc-4071] already notified users of new federated shares
+and withdrawals. A user could lose the right to edit a file and still
+have the share. Neither notification covered this change.
 
-On two instances, [feed and history IDs][notes-54] matched. With share
-notifications muted, the folder returned to Viewer without a new entry.
-Removing a contact kept the share and added one entry. A repeat added none.
+In [OpenCloud Reva][ocr-1104] we adapted [CERNBox's signing and verification
+pattern][reva-5968] and kept a separate path for legacy notifications.
+We made [signing configurable in OpenCloud][oc-4222]. After saving a change,
+[Reva tells OpenCloud which local user to notify][ocr-1122] and OpenCloud
+[shows the change in that user's feed][oc-4250].
+
+We [tested two OpenCloud instances][notes-54]. With share notifications
+muted, the recipient's access to the folder changed to Viewer without a
+new entry. When we re-enabled notifications and changed the recipient's
+access back to Editor, the new entry had the same ID in the live feed
+and history.
+
+Separately, contact removal kept the Viewer share and added one entry.
+A repeat added none.
+
+Our Go 1.27.3 build used a local Reva checkout, [Graph fix #4260][oc-4260]
+and a fix to skip repeat deliveries while the event ID is still in the
+recipient's history. Both main branches use Go 1.26. [httpsign v0.6.3][httpsign]
+requires Go 1.27. OpenCloud maintainers decide whether and when to upgrade.
 
 ### 5. Nextcloud compatibility tests
 
@@ -123,9 +137,10 @@ remains open. [Account departure][departure-test] returned 501.
 
 ### Goal 2: OCM notifications in Nextcloud
 
-**2.1 Payload routing.** With `senderDomain`, [#66628][nc-66628] selects
-standard handling. Without it, Nextcloud uses legacy handling.
-When #66628 merged, standard notifications to Files still returned 501.
+**2.1 Payload routing.** [#66628][nc-66628] routes notifications with
+`senderDomain` to the standard handler and those without it to the legacy
+handler. When the change merged, Nextcloud still returned 501 for standard
+notifications addressed to Files.
 
 **2.2 Third-party sharing.** With the [proposed option][nc-67822] off on Bob's
 server, resharing Alice's folder or a file inside returned 403. The
@@ -185,6 +200,8 @@ unsigned callback failed without changing contacts.
 [circles-3165]: https://github.com/nextcloud/circles/pull/3165
 [circles-3189]: https://github.com/nextcloud/circles/pull/3189
 [circles-closure]: https://github.com/nextcloud/circles/pull/3165#issuecomment-7617855468
+[oc-4071]: https://github.com/opencloud-eu/opencloud/pull/4071
+[ocr-1122]: https://github.com/opencloud-eu/reva/pull/1122
 [notes-54]: https://github.com/cs3org/OCM-STA/issues/54#issuecomment-7681040887
 [oc-4222]: https://github.com/opencloud-eu/opencloud/pull/4222
 [oc-4250]: https://github.com/opencloud-eu/opencloud/pull/4250
