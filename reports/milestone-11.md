@@ -1,11 +1,11 @@
 # Milestone report: Notifications Re-haul (M11)
 
 This report covers the work carried out for Milestone M11 of the OCM-STA
-project through 14 December 2026.
+project.
 
 [Milestone M11][milestone-11] is tracked in [cs3org/OCM-STA#52][sta-52],
 [#53][sta-53] and [#54][sta-54]. The [contractual deadline][deadline]
-was 2026-11-30.
+was 30 November 2026.
 
 ## Executive summary
 
@@ -59,7 +59,7 @@ Reva merged [discovery][reva-6012], [validation][reva-6014] and
 and [SQL handling of permission changes and withdrawals][reva-6057].
 
 Giuseppe Lo Presti's [CS3 notification interface][cs3-288] includes the
-[share ID][cs3-290]. After it merged on 8 December, we updated
+[share ID][cs3-290]. We updated
 [Reva #6058][reva-6058] to use the [published Go bindings][bindings].
 
 With Nextcloud we tested [signed withdrawals][nc-67824] and the draft
@@ -74,8 +74,8 @@ optional resource type][micke-routing] and [tested #66628][micke-test]
 with his OCM-MLS prototype.
 
 Micke also pointed us to Cristian's Circles proposals [#3070][circles-3070]
-and [#3165][circles-3165]. Both closed. [#3189][circles-3189] [superseded #3165][circles-closure] and
-merged on 11 December.
+and [#3165][circles-3165]. Both closed. Circles merged
+[#3189][circles-3189], which [superseded #3165][circles-closure].
 
 ### 4. OpenCloud
 
@@ -125,8 +125,7 @@ remains open. [Account departure][departure-test] returned 501.
 
 **2.1 Payload routing.** With `senderDomain`, [#66628][nc-66628] selects
 standard handling. Without it, Nextcloud uses legacy handling.
-When #66628 merged on 3 December, standard notifications to Files
-still returned 501.
+When #66628 merged, standard notifications to Files still returned 501.
 
 **2.2 Third-party sharing.** With the [proposed option][nc-67822] off on Bob's
 server, resharing Alice's folder or a file inside returned 403. The
