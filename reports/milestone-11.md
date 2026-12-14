@@ -9,13 +9,13 @@ was 30 November 2026.
 
 ## Executive summary
 
-Nextcloud and OpenCloud already used their own notification formats.
-For a permission change to reach a user on another platform, the servers
-needed to agree on which share it concerned and how to interpret it.
+For M11 we added OCM notifications to CERNBox and adapted Nextcloud
+and OpenCloud to distinguish standard notifications from their legacy
+formats. We tested which files recipients could read and edit after
+permission changes, withdrawals and contact removal.
 
-The specification changes are also tracked under [Milestone M13][sta-57].
-We added OCM notifications to CERNBox and adapted Nextcloud and
-OpenCloud to distinguish standard notifications from their legacy formats.
+The supporting specification changes are tracked separately under
+[Milestone M13][sta-57]. They guided the M11 implementation and tests.
 
 ## Contractual milestone definition
 
@@ -31,27 +31,28 @@ OpenCloud to distinguish standard notifications from their legacy formats.
 - **3.1** Distinguish legacy OpenCloud and standard OCM notifications by payload.
 - **3.2** Reuse CERNBox patterns in OpenCloud where appropriate.
 
-## Work performed
-
-### 1. Specification development
+## Specification context
 
 The [M13 amendments][notes-57] to the Internet-Draft and OpenAPI build
 on the [notification payloads][api-400] from [M10][m10]. Giuseppe Lo
 Presti proposed the name [`CONTACT_REMOVED`][api-421]. [#426][api-426]
-distinguished contact removal from account departure. Removing a
-contact preserves existing shares.
+distinguishes contact removal from account departure. [#433][api-433]
+identifies a share by issuer and share ID and distinguishes decline
+from withdrawal. In our test, removing a contact left two shared
+files readable. Withdrawing one share left only the other file readable.
 
-[#433][api-433] identifies a share by issuer and share ID and distinguishes
-decline from withdrawal. Under [#428][api-428] and [#434][api-434], receivers reject
-malformed known payloads and accept and ignore valid unknown types.
-[#430][api-430] specifies an empty HTTP 201. Any 2xx acknowledges receipt.
-We checked effects separately.
+Under [#428][api-428] and [#434][api-434], receivers reject malformed known
+payloads and accept and ignore valid unknown types. [#430][api-430] specifies
+an empty HTTP 201. Any 2xx acknowledges receipt. We checked the resulting
+events and access separately.
 
 Micke Nordin's [OCM-API #445][api-445], cited by [Nextcloud #67826][nc-67826]
 and [OpenCloud Reva #1116][ocr-1116], added `create`, `update` and `delete`
 while retaining `write` for all three.
 
-### 2. CERNBox and Reva
+## Work performed
+
+### 1. CERNBox and Reva
 
 Reva merged [discovery][reva-6012], [validation][reva-6014] and
 [receipt of signed notifications][reva-6017]. We tested the proposed
@@ -65,19 +66,19 @@ Giuseppe Lo Presti's [CS3 notification interface][cs3-288] includes the
 With Nextcloud we tested [signed withdrawals][nc-67824] and the draft
 [permission changes][nc-67826] for direct file shares in both directions.
 
-### 3. Nextcloud
+### 2. Nextcloud
 
 Micke met with Nextcloud and [reviewed][micke-review] Cristian Scheid's
 [event-only proposal][nc-66049]. Cristian's [#66628][nc-66628] added
 provider routing and kept the event. Micke [questioned routing by an
-optional resource type][micke-routing] and [tested #66628][micke-test]
-with his OCM-MLS prototype.
+optional resource type][micke-routing] and used his existing OCM-MLS
+prototype to send notifications when [testing #66628][micke-test].
 
 Micke also pointed us to Cristian's Circles proposals [#3070][circles-3070]
 and [#3165][circles-3165]. Both closed. Circles merged
 [#3189][circles-3189], which [superseded #3165][circles-closure].
 
-### 4. OpenCloud
+### 3. OpenCloud
 
 [OpenCloud #4071][oc-4071] already notified users of new federated shares
 and withdrawals. A user could lose the right to edit a file and still
@@ -103,7 +104,7 @@ and a fix to skip repeat deliveries while the event ID is still in the
 recipient's history. Both main branches use Go 1.26. [httpsign v0.6.3][httpsign]
 requires Go 1.27. OpenCloud maintainers decide whether and when to upgrade.
 
-### 5. Nextcloud compatibility tests
+### 4. Nextcloud compatibility tests
 
 Nextcloud 35.0.2 [previously withdrew a share][files-nc] as owner.
 In new tests it accepted the [corrected address][nc-67823] CERNBox needs.
