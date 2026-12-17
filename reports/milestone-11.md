@@ -203,7 +203,7 @@ unsigned callback failed without changing contacts.
 [circles-closure]: https://github.com/nextcloud/circles/pull/3165#issuecomment-7617855468
 [oc-4071]: https://github.com/opencloud-eu/opencloud/pull/4071
 [ocr-1122]: https://github.com/opencloud-eu/reva/pull/1122
-[notes-54]: https://github.com/cs3org/OCM-STA/issues/54#issuecomment-7681040887
+[notes-54]: https://github.com/cs3org/OCM-STA/issues/54#issuecomment-7405778186
 [oc-4222]: https://github.com/opencloud-eu/opencloud/pull/4222
 [oc-4250]: https://github.com/opencloud-eu/opencloud/pull/4250
 [oc-4260]: https://github.com/opencloud-eu/opencloud/pull/4260
@@ -212,12 +212,12 @@ unsigned callback failed without changing contacts.
 [nc-67823]: https://github.com/nextcloud/server/pull/67823
 [nc-67825]: https://github.com/nextcloud/server/pull/67825
 [nc-67821]: https://github.com/nextcloud/server/pull/67821
-[notes-52]: https://github.com/cs3org/OCM-STA/issues/52#issuecomment-7681012884
+[notes-52]: https://github.com/cs3org/OCM-STA/issues/52#issuecomment-6846878973
 [series]: https://github.com/cs3org/OCM-STA/issues/54#issuecomment-7405778186
 [departure-test]: https://github.com/cs3org/reva/blob/a245879246786b74e26d569d1c6202d097ee36f8/internal/http/services/opencloudmesh/ocmd/contact_integration_test.go#L165-L169
 [nc-67822]: https://github.com/nextcloud/server/pull/67822
 [switch-tests]: https://github.com/nextcloud/server/blob/8478984e3f23745b5184fb5b76713c25b8485df7/apps/federatedfilesharing/tests/ThirdPartySharingTest.php#L88-L107
-[notes-53]: https://github.com/cs3org/OCM-STA/issues/53#issuecomment-7681014142
+[notes-53]: https://github.com/cs3org/OCM-STA/issues/53#issuecomment-7461084951
 [oc-legacy]: https://github.com/opencloud-eu/reva/blob/166af5ed751f84be10fcf395265e11ddd08b5299/internal/http/services/ocmd/standard_notification_test.go#L324-L355
 [ocr-1104]: https://github.com/opencloud-eu/reva/pull/1104
 [reva-5968]: https://github.com/cs3org/reva/pull/5968
